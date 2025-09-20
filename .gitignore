@@ -1,8 +1,11 @@
 # Dependency directories
 **/node_modules/
 **/dist/
+node_modules/
 package-lock.json
 pnpm-lock.yaml
+**/package-lock.json
+**/pnpm-lock.yaml
 
 # Local environment files
 .env
@@ -10,11 +13,19 @@ pnpm-lock.yaml
 .env.development.local
 .env.test.local
 .env.production.local
+**/env
+**/env.local
+**/env.development.local
+**/env.test.local
+**/env.production.local
 
 # Build artifacts
 .next/
+**/next/
 out/
+**/out/
 coverage/
+**/coverage/
 
 # Logs and debug files
 *.log
