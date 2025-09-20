@@ -15,11 +15,16 @@
     "prepare": "husky"
   },
   "lint-staged": {
-    "!**/node_modules/**": {
-      "*.{ts,tsx,js,jsx}": ["pnpm lint --fix"],
-      "*.{ts,tsx,js,jsx,md}": ["pnpm format"],
-      "*.md": ["pnpm exec markdownlint --fix"]
-    }
+    "*.{ts,tsx,js,jsx}": [
+      "pnpm lint --fix"
+    ],
+    "*.{md}": [
+      "pnpm format",
+      "pnpm exec markdownlint --fix"
+    ],
+    "*.{json,yml,yaml}": [
+      "pnpm format"
+    ]
   },
   "devDependencies": {
     "@repo/eslint-config": "workspace:*",

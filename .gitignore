@@ -1,31 +1,16 @@
 # Dependency directories
 **/node_modules/
 **/dist/
-node_modules/
 package-lock.json
 pnpm-lock.yaml
-**/package-lock.json
-**/pnpm-lock.yaml
 
 # Local environment files
-.env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
-**/env
-**/env.local
-**/env.development.local
-**/env.test.local
-**/env.production.local
+.env*
 
 # Build artifacts
 .next/
-**/next/
 out/
-**/out/
 coverage/
-**/coverage/
 
 # Logs and debug files
 *.log
@@ -38,7 +23,7 @@ yarn-error.log*
 .vscode/
 .idea/
 
-# Other ignored directories/files (already in your gitignore, keeping them)
+# Other ignored directories/files
 FlowSync-APM/
 .turbo/
 apm/
