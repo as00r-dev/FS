@@ -1,0 +1,46 @@
+{
+  "name": "fs-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "eslint --config packages/eslint-config/library.js \"apps/api-gateway/**/*.{ts,tsx,js,jsx}\" \"libs/**/*.{ts,tsx,js,jsx}\" --max-warnings 0 && eslint --config packages/eslint-config/next.js \"apps/web-app/**/*.{ts,tsx,js,jsx}\" --max-warnings 0",
+    "test": "turbo run test",
+    "dev:precheck": "echo \"Checking for port conflicts...\" && (netstat -tuln | grep :6379 || true) && echo \"Port 6379 is in use. Please stop the process using it before running dev:up.\" && exit 1 || echo \"Port 6379 is free.\"",
+    "dev:up": "pnpm dev:down && docker compose -f infrastructure/docker-compose.yml up -d",
+    "dev:down": "docker compose -f infrastructure/docker-compose.yml down",
+    "dev:health": "docker compose -f infrastructure/docker-compose.yml ps",
+    "format": "prettier --write \"apps/**/*.{ts,tsx,md}\" \"packages/**/*.{ts,tsx,md}\" \"libs/**/*.{ts,tsx,md}\"",
+    "prepare": "husky"
+  },
+  "lint-staged": {
+    "!**/node_modules/**": {
+      "*.{ts,tsx,js,jsx}": ["pnpm lint --fix"],
+      "*.{ts,tsx,js,jsx,md}": ["pnpm format"],
+      "*.md": ["pnpm exec markdownlint --fix"]
+    }
+  },
+  "devDependencies": {
+    "@repo/eslint-config": "workspace:*",
+    "@types/node": "^20.12.7",
+    "@types/react": "^18.2.66",
+    "@types/react-dom": "^18.2.22",
+    "eslint": "^8.57.0",
+    "eslint-config-next": "^14.2.3",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.1.6",
+    "prettier": "^3.2.5",
+    "turbo": "latest",
+    "typescript": "^5.4.5"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "libs/*"
+  ],
+  "packageManager": "pnpm@9.0.0",
+  "dependencies": {
+    "eslint-plugin-only-warn": "^1.1.0"
+  }
+}
